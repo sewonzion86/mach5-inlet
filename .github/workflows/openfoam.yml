@@ -1,0 +1,45 @@
+name: OpenFOAM v1912
+# Runs the four inlets of the report to the end and compares them with results/cfd.csv.
+on:
+  push:
+    paths: ["openfoam/**", ".github/workflows/openfoam.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inlet:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: base, angles: "7.6,7,9.4", closed: "0", end: "0.008" }
+          - { name: equal, angles: "8,8,8", closed: "0", end: "0.008" }
+          - { name: throttle20, angles: "7.6,7,9.4", closed: "0.2", end: "0.010" }
+          - { name: throttle40, angles: "7.6,7,9.4", closed: "0.4", end: "0.010" }
+    env:
+      NP: 4
+      OMPI_MCA_rmaps_base_oversubscribe: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OpenFOAM v1912 from the Ubuntu archive
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq openfoam libgl1 > /dev/null
+          pip install -q -r requirements.txt
+      - name: Run ${{ matrix.name }}
+        run: |
+          time ./openfoam/run_inlet.sh ${{ matrix.name }} ${{ matrix.angles }} ${{ matrix.closed }} ${{ matrix.end }} || { tail -n 40 openfoam/runs/${{ matrix.name }}/log.*; exit 1; }
+      - name: Compare with the report
+        run: |
+          python openfoam/compare.py ${{ matrix.name }} | tee -a "$GITHUB_STEP_SUMMARY"
+          exit ${PIPESTATUS[0]}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.name }}
+          path: openfoam/out/*
