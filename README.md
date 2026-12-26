@@ -68,7 +68,7 @@ python openfoam/compare.py base
 
 ## Set-up for ANSYS Fluent
 
-`fluent/` holds the same type of inlet from the thesis in which the design was first described: the flow domain as a STEP file, the script that writes it, the [dimensions](fluent/dimensions.png) and the boundary conditions. I use it to study the separation bubble in the duct. That calculation has not converged yet, so there are no results from it on this page.
+`fluent/` holds the same type of inlet from the thesis in which the design was first described: the flow domain as a STEP file, the script that writes it, the [dimensions](fluent/dimensions.png) and all [settings](fluent/setup.md). I use it to study the separation bubble in the duct. That calculation has not converged yet, so there are no results from it on this page.
 
 ![Boundary conditions of the Fluent set-up](fluent/boundary_conditions.png)
 
@@ -82,7 +82,7 @@ python openfoam/compare.py base
 | `openfoam/results.py`, `compare.py` | Air flow, Mach number and pressures, and the comparison with the report |
 | `results/cfd.csv` | The values of the report |
 | `cad/three-ramp-inlet.step` | Flow domain as a CAD solid, in millimetres |
-| `fluent/` | Geometry and boundary conditions for ANSYS Fluent |
+| `fluent/` | Geometry, boundary conditions and solver settings for ANSYS Fluent |
 | `reports/mach5-inlet-cfd-report.pdf` | The full report |
 
 ## Limits
