@@ -5,6 +5,8 @@
 
 An engine that flies at five times the speed of sound has to slow and compress its air with shock waves. This project rebuilds a published two-dimensional inlet, calculates the flow in OpenFOAM, and finds out when the inlet stops working.
 
+**[Draw in the wind tunnel and see the shock waves of this inlet](https://sewonzion86.github.io/#tunnel)**
+
 ![Mach number in the started inlet](images/mach_started.png)
 
 ## Rebuilding the shape
