@@ -1,4 +1,3 @@
-"""The case generator in openfoam/ needs no OpenFOAM to be checked."""
 import json
 import re
 import subprocess
@@ -25,7 +24,6 @@ def test_number_of_cells(case):
 
 
 def test_two_independent_versions_give_the_same_ramps(case):
-    """openfoam/shocks.py solves four equations at once, inlet_shocks.py builds the corners one by one."""
     corner = json.loads((case / "meta.json").read_text())["V"]
     points, lip = s.corners(5.0, (7.6, 7.0, 9.4), corner["L0"][0])
     assert corner["L0"] == pytest.approx(lip, abs=1e-5)

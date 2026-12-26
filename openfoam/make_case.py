@@ -1,10 +1,3 @@
-"""Mesh, boundary conditions and settings of one inlet:
-
-    python make_case.py <name> <ramp angles> <closed part of the exit> <end time in s>
-    python make_case.py base 7.6,7,9.4 0 0.008
-
-Writes runs/<name>/ with 66,110 cells and meta.json with all corner points.
-"""
 import numpy as np, os, sys, json, shutil
 from shocks import solve
 from scipy.optimize import brentq

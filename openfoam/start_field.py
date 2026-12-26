@@ -1,4 +1,3 @@
-"""Fill the duct with air at rest and everything else with the oncoming air:  python start_field.py runs/base"""
 import sys,json,re,numpy as np,subprocess,os
 FOAM=os.environ.get("FOAM_BASHRC","/usr/share/openfoam/etc/bashrc")
 case=sys.argv[1]; m=json.load(open(f"{case}/meta.json")); V={k:np.array(v) for k,v in m['V'].items()}

@@ -1,4 +1,3 @@
-"""Checks against published tables (NACA Report 1135) and the published inlet."""
 import math
 
 import pytest
@@ -27,8 +26,8 @@ def test_a_turn_that_is_too_large_is_refused():
 
 def test_published_inlet():
     last = s.ramps(5.0, (7.6, 7.0, 9.4))[-1]
-    assert last["mach"] == pytest.approx(3.09, abs=0.01)           # design value in the paper
-    assert last["pressure"] == pytest.approx(10.8, abs=0.1)        # the paper says about 11
+    assert last["mach"] == pytest.approx(3.09, abs=0.01)
+    assert last["pressure"] == pytest.approx(10.8, abs=0.1)
 
 
 def test_all_three_shocks_pass_through_the_lip():

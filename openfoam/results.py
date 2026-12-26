@@ -1,7 +1,3 @@
-"""Air flow, Mach number and pressure at five stations of a finished run, with contour pictures:  python results.py base
-
-Writes out/<name>.json, out/<name>_contours.png and out/<name>_wallp.png.
-"""
 import sys,json,glob,re,os,subprocess,numpy as np,pyvista as pv
 FOAM=os.environ.get("FOAM_BASHRC","/usr/share/openfoam/etc/bashrc"); os.makedirs("out",exist_ok=True)
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt

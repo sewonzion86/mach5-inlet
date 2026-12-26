@@ -1,4 +1,3 @@
-"""Compare a finished run with the values of the report:  python compare.py base"""
 import csv
 import json
 import sys
@@ -14,7 +13,7 @@ rows = [("share_of_ideal_flow", new["capture_ratio"], 0.01), ("entry_mach", new[
 bad = 0
 print(f"{name:26s}{'report':>9s}{'this run':>10s}{'limit':>8s}")
 for key, value, limit in rows:
-    if old["started"] == "no":          # after the unstart the flow keeps moving, only the direction of the change is compared
+    if old["started"] == "no":
         ok, shown = (value < 0.5 if key == "share_of_ideal_flow" else True), "-"
     else:
         ok, shown = abs(value - float(old[key])) <= limit, f"{limit:g}"

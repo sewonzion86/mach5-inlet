@@ -1,4 +1,3 @@
-"""Shock relations and the ramp corners that bring all shocks to the cowl lip. Used by make_case.py."""
 import numpy as np
 from scipy.optimize import fsolve
 g=1.4

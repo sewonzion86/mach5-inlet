@@ -1,5 +1,4 @@
 name: OpenFOAM v1912
-# Runs the four inlets of the report to the end and compares them with results/cfd.csv.
 on:
   push:
     paths: ["openfoam/**", ".github/workflows/openfoam.yml"]
